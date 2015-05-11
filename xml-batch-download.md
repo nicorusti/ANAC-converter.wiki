@@ -1,6 +1,14 @@
 # L. 190 xml downloader
 The download.py scripts provides an easy way to batch download and keep up to date  all Italian public contracts xml from thousands of public administration's websites. 
 
+# Instructions 
+run 
+
+    checkUpdates("http://dati.anticorruzione.it/data/L190.json")
+
+where passed URL points to the json dataset of the ANAC open data Portal. Press CTRL+c one time to safely stop donwload. 
+
+#### Tasks accomplished
 The scripts automatically downloads and keeps updated "datasetANAC.json" from ANAC [open data portal](http://dati.anticorruzione.it/L190.html). This file contains links to all Italian administration's xml datasets. 
 New datasets found in "datasetANAC.json" are added to "downloadInfo.json". For details about downloadInfo.json see [example.](https://github.com/nicorusti/ANAC-converter/blob/master/samples/downloadInfo.json)
  
@@ -106,4 +114,4 @@ After pressing ONE TIME CTRL+c following message will appear:
     please wait...
     Downloaded or updated xx xml datasets
 
-At next runtime, program will download not downloaded and updated datasets only. 
+At next runtime, program will download not downloaded and to be updated datasets only. Remark: datasets are checked for updates only after HEADER_CHECK_INTERVAL seconds from previous check and are downloaded again only aftera  DOWNLOAD_INTERVAL since previous donwload .
