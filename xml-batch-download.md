@@ -8,7 +8,8 @@ Anac dataset may contain links to both index xml files or data xml files, which 
 
 Already downloaded datasets are updated by checking http header "Content-Length" or "Last-Modified" fields. 
 
-#### Following download control information are stored in downloadInfo.json
+#### Download control information
+It is stored in downloadInfo.json as in example: 
 
     "data": [
         {
@@ -93,6 +94,7 @@ Set header check and download again interval by changing, in seconds:
 CAUTION! 
 At first execution the script downloads (as far as now) about 190000 xml files from 18000 Italian public administrations websites. Data downloaded are more or less 4GB. Overall download takes approximatedly 24 hours. 
 
+#### Download pause 
 Program can be safely stopped and restarted by pressing *one time* CTRL+c. 
 After pressing ONE TIME CTRL+c following message will appear: 
     
