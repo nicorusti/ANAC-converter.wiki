@@ -1,8 +1,8 @@
 Welcome to the Italian Public Contracts xml downloader and converter!
 
-# Instructions
+# Instructions: 
 
-Save and run in the same folder following scripts
+Save and run in the same folder following scripts: 
 
 #### xmlToJson.py
 Convert a single public contracts dataset from xml to json 
