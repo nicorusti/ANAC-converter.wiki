@@ -4,6 +4,6 @@ How to:
 
 * Convert a single public contracts  xml  from xml to json 
 
-* Download all the datasets listed in the Anti Corruption Authority [ ANAC open data portal](http://dati.anticorruzione.it/L190.html) 
+* [Download all the datasets listed in the Anti Corruption Authority ANAC open data portal](https://github.com/nicorusti/ANAC-converter/wiki/xml-batch-download) 
 
 * Batch convert all the donloaded datasets to json and aggregate metrics about them
