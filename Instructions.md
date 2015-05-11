@@ -1,10 +1,12 @@
-# AVCP-ANAC
+# L. 190 xml to csv converter
 Code correctly executed on python 3.4.2
-Currently under deployment!
 
-Script per la conversione da xml a json dei file di contratti pubblici relativi alla legge 190/2012
-La struttura dell'output in  json ricalca quella indicata  nelle [specifiche tecniche AVCP](http://www.anticorruzione.it/portal/rest/jcr/repository/collaboration/Digital%20Assets/pdf/AllCom27.05.13SpecificeTecnichev1.0.pdf )
+
+Script per la conversione da xml a json dei file di contratti pubblici relativi alla legge 190/2012 e la misurazione della qualità di un dataset xml. 
+La struttura dell'output in  json ricalca quella indicata  nelle [specifiche tecniche AVCP](http://www.anticorruzione.it/portal/rest/jcr/repository/collaboration/Digital%20Assets/pdf/AllCom27.05.13SpecificeTecnichev1.0.pdf ), con l'aggiunta di alcuni campi. 
 ![schema](https://cloud.githubusercontent.com/assets/11498717/7343336/afb74876-ecc0-11e4-8ca5-9fedcda4c178.png)
+A sample output json is available [here](https://github.com/nicorusti/ANAC-converter/blob/master/samples/exampleOutput.json)
+ 
 Il json creato si divide in tre sezioni:
 
 	"data" 
@@ -93,4 +95,3 @@ Usare le seguenti funzioni presenti in main():
 	toJson("foldername/filename.xml", "outputfolder/myNewJson/")
 	
 > Converte  filename.xml, che deve essere presente in una sottocartella dove viene eseguito lo script, in formato json. Funziona sia con i file di indice che con i file di dati. 
-
