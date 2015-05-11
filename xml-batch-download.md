@@ -1,4 +1,4 @@
-# Tasks accomplished
+# L. 190 xml do3wnloader
 The download.py scripts provides an easy way to batch download and keep up to date  all Italian public contracts xml from thousands of public administration's websites. 
 
 The scripts automatically downloads and keeps updated "datasetANAC.json" from ANAC [open data portal](http://dati.anticorruzione.it/L190.html). This file contains links to all Italian administration's xml datasets. 
@@ -8,7 +8,7 @@ Anac dataset may contain links to both index xml files or data xml files, which 
 
 Already downloaded datasets are updated by checking http header "Content-Length" or "Last-Modified" fields. 
 
-Following download control information are stored in downloadInfo.json
+#### Following download control information are stored in downloadInfo.json
 
     "data": [
         {
@@ -54,7 +54,7 @@ Following download control information are stored in downloadInfo.json
 + "parseable": is true if downloaded file is a valid L.190 xml
 + "convertedToJson":is false after a xml is updated
 
-#Download folders and database
+#### Download folders and database
 All data is donwloaded in a DOWN_DIR subfdirectory of the directory where script is run. 
 "download" contains following elements: 
 + downloadInfo.json : information about file download
@@ -64,6 +64,7 @@ All data is donwloaded in a DOWN_DIR subfdirectory of the directory where script
 + non parseable xml files are downloaded in DOWN_DIR/codiceFiscale/JUNK_SUBDIR
 
 # Settings 
+#### Folders 
 Edit download.py to change download folders. In case download folders are manually moved/removed, please change the filepath setting too: 
 
 
@@ -75,6 +76,7 @@ Edit download.py to change download folders. In case download folders are manual
     XML_SUBDIR="xml/"
     JUNK_SUBDIR="junk/"
 
+#### Http parameters
 Set http user agent and timeout for connections (in s) by changing following parameters
     
     TIMEOUT=10 
@@ -82,7 +84,7 @@ Set http user agent and timeout for connections (in s) by changing following par
 
 Caution! Some servers may refuse connections from certain user agents!
 
-
+#### Minimum update intervals 
 Set header check and download again interval by changing, in seconds: 
 
     HEADER_CHECK_INTERVAL=86400*3
