@@ -1,9 +1,17 @@
 Welcome to the Italian Public Contracts xml downloader and converter!
 
-#### Instructions 
+# Instructions
 
-* Convert a single public contracts  xml  from xml to json 
+Save and run in the same folder following scripts
 
-* [Download all the datasets listed in the Anti Corruption Authority ANAC open data portal](https://github.com/nicorusti/ANAC-converter/wiki/xml-batch-download) 
+#### xmlToJson.py
+Convert a single public contracts dataset from xml to json 
+[instructions] (https://github.com/nicorusti/ANAC-converter/wiki/xmlToJson()-instructions)
 
+#### download.py
+Download all the datasets listed in the Anti Corruption Authority ANAC open data portal
+[instructions](https://github.com/nicorusti/ANAC-converter/wiki/xml-batch-download) 
+
+#### massConvert.py 
 * Batch convert all the donloaded datasets to json and aggregate metrics about them
+[instructions]
