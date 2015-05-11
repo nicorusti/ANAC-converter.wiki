@@ -1,3 +1,4 @@
+# DOWNLOAD
 The download.py scripts provides an easy way to batch download and keep up to date  all Italian public contracts xml from thousands of public administration's websites. 
 
 The scripts automatically downloads and keeps updated "datasetANAC.json" from ANAC [open data portal](http://dati.anticorruzione.it/L190.html). This file contains links to all Italian administration's xml datasets. 
@@ -47,7 +48,7 @@ Following download control information are stored in downloadInfo.json
                     "type": "data"
                 }
  
-+ "lastDownloadTry" , "lastHeaderCheck", "lastUpdateServer" indicate time in s since OS beginning date (usually 1 jan 1970 ) 
++ "lastDownloadTry" , "lastHeaderCheck", "lastUpdateServer" indicate a time in s since OS beginning date (usually 1 jan 1970 ). May depend on OS! 
 + "downloaded" is true if something is donwloaded, otherwise contains a string with error description
 + "fileName" is local filename, which is a sha1 hash of file url. Suffix "_index" is added for index datasets
 + "type" is "data" if xml is parseable and contains field "lotto", "inxed" if xml contains field "indice", unknown otherwise
@@ -55,14 +56,16 @@ Following download control information are stored in downloadInfo.json
 + "convertedToJson":is false after a xml is updated
 
 #Download folders and database
-All data is donwloaded in a "download" subfdirectory of the directory where script is run. 
+All data is donwloaded in a DOWN_DIR subfdirectory of the directory where script is run. 
 "download" contains following elements: 
-+ downloadInfo.json : 
++ downloadInfo.json : information about file download
++ proposingStructures.json : a list of all administrations codice Fiscale, useful for data linking 
 + datasetANAC.json : a copy of json dataset downloaded from ANAC website 
-+ a folder named with Codice Fiscale for each public administration. 
++ xml files are downlaoded in  DOWN_DIR/codiceFiscale/XML_SUBDIR
++ non parseable xml files are downloaded in DOWN_DIR/codiceFiscale/JUNK_SUBDIR
 
 # Settings 
-Edit download.py to change download folders. In case download folders are manually moved/removed, please change the filepath also as follows 
+Edit download.py to change download folders. In case download folders are manually moved/removed, please change the filepath setting too: 
 
 
     DOWN_DIR="download/"
