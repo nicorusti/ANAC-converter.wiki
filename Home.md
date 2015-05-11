@@ -14,4 +14,4 @@ Download all the datasets listed in the Anti Corruption Authority ANAC open data
 
 #### massConvert.py 
 * Batch convert all the donloaded datasets to json and aggregate metrics about them
-[instructions]
+[instructions](https://github.com/nicorusti/ANAC-converter/wiki/L.190-xml-batch-converter-stats)
