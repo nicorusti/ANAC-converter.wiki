@@ -1,13 +1,12 @@
-# DOWNLOAD
+# Tasks accomplished
 The download.py scripts provides an easy way to batch download and keep up to date  all Italian public contracts xml from thousands of public administration's websites. 
 
 The scripts automatically downloads and keeps updated "datasetANAC.json" from ANAC [open data portal](http://dati.anticorruzione.it/L190.html). This file contains links to all Italian administration's xml datasets. 
-New datasets found in "datasetANAC.json" are added to "downloadInfo.json", which contains all information about file download and parseability of a signle dataset. For details about downloadInfo.json see [example.](https://github.com/nicorusti/ANAC-converter/blob/master/samples/downloadInfo.json)
+New datasets found in "datasetANAC.json" are added to "downloadInfo.json". For details about downloadInfo.json see [example.](https://github.com/nicorusti/ANAC-converter/blob/master/samples/downloadInfo.json)
  
 Anac dataset may contain links to both index xml files or data xml files, which contain contracts data. Index files are parsed and datasets linked by index files are downloaded too. 
 
-
-Any  dataset is updated by checking http header "Content-Length" or "Last-Modified" fields. 
+Already downloaded datasets are updated by checking http header "Content-Length" or "Last-Modified" fields. 
 
 Following download control information are stored in downloadInfo.json
 
@@ -83,7 +82,13 @@ Set http user agent and timeout for connections (in s) by changing following par
 
 Caution! Some servers may refuse connections from certain user agents!
 
-# CAUTION! 
+
+Set header check and download again interval by changing, in seconds: 
+
+    HEADER_CHECK_INTERVAL=86400*3
+    DOWNLOAD_INTERVAL=86400  #time since previous download in order to download again dataset, if updated 
+
+CAUTION! 
 At first execution the script downloads (as far as now) about 190000 xml files from 18000 Italian public administrations websites. Data downloaded are more or less 4GB. Overall download takes approximatedly 24 hours. 
 
 Program can be safely stopped and restarted by pressing *one time* CTRL+c. 
@@ -96,4 +101,4 @@ After pressing ONE TIME CTRL+c following message will appear:
     please wait...
     Downloaded or updated xx xml datasets
 
-At next runtime, program will download new datasets only. 
+At next runtime, program will download not downloaded and updated datasets only. 
