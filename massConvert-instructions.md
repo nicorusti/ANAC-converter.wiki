@@ -1,6 +1,5 @@
 #### Instructions: 
-script must be in same directory with download.py
-run, in order 
+script must be in same directory with download.py. Run, in order 
 
     convertAll()
     stats()
