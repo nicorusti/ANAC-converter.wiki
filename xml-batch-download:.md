@@ -1,11 +1,16 @@
 The download.py scripts provides an easy way to batch download and keep up to date  all Italian public contracts xml from thousands of public administration's websites. 
 
-The scripts automatically downloads and keeps updated "datasetANAC.json" from ANAC [open data portal](http://dati.anticorruzione.it/L190.html). This file contains link to all Italian administration's xml datasets. 
-Anac dataset may contain links to both index xml files or data xml files, which contain contracts data.
+The scripts automatically downloads and keeps updated "datasetANAC.json" from ANAC [open data portal](http://dati.anticorruzione.it/L190.html). This file contains links to all Italian administration's xml datasets. 
+New datasets found in "datasetANAC.json" are added to "downloadInfo.json", which contains all information about file download and parseability of a signle dataset. For details about downloadInfo.json see [example.](https://github.com/nicorusti/ANAC-converter/blob/master/samples/downloadInfo.json)
+ 
+Anac dataset may contain links to both index xml files or data xml files, which contain contracts data. Index files are parsed and datasets linked by index files are downloaded too. 
 
-New datasets found in "datasetANAC.json" are added to "downloadInfo.json", which contains all information about file download and parseability of a signle dataset. 
 
-"data": [
+Any  dataset is updated by checking http header "Content-Length" or "Last-Modified" fields. 
+
+Following download control information are stored in downloadInfo.json
+
+    "data": [
         {
             "CodiceFiscale": "01302970932",
             "DataAggiornamento": "23/04/2015 11:16:19",
@@ -42,6 +47,12 @@ New datasets found in "datasetANAC.json" are added to "downloadInfo.json", which
                     "type": "data"
                 }
  
++ "lastDownloadTry" , "lastHeaderCheck", "lastUpdateServer" indicate time in s since OS beginning date (usually 1 jan 1970 ) 
++ "downloaded" is true if something is donwloaded, otherwise contains a string with error description
++ "fileName" is local filename, which is a sha1 hash of file url. Suffix "_index" is added for index datasets
++ "type" is "data" if xml is parseable and contains field "lotto", "inxed" if xml contains field "indice", unknown otherwise
++ "parseable": is true if downloaded file is a valid L.190 xml
++ "convertedToJson":is false after a xml is updated
 
 #Download folders and database
 All data is donwloaded in a "download" subfdirectory of the directory where script is run. 
@@ -50,7 +61,7 @@ All data is donwloaded in a "download" subfdirectory of the directory where scri
 + datasetANAC.json : a copy of json dataset downloaded from ANAC website 
 + a folder named with Codice Fiscale for each public administration. 
 
-# Change settings 
+# Settings 
 Edit download.py to change download folders. In case download folders are manually moved/removed, please change the filepath also as follows 
 
 
