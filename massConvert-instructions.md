@@ -5,8 +5,8 @@ script must be in same directory with download.py. Run, in order
     stats()
 
 #### Tasks accomplished
-The script calls xmlToJson.py to convert all correctly downloaded/updated files into json. 
-Furthermore, metrics for each dataset can be aggregated. 
+* convertAll() uses  xmlToJson.py to convert all correctly downloaded/updated files into json. 
+* stats() aggregates  metrics for each administration  
 
 #### Folders
 Script uses same folders of download.py . Valid xml files are converted to json and saved in DOWN_DIR/codiceFiscale/JSON_SUBDIR. 
