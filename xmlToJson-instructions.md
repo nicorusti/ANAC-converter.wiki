@@ -32,7 +32,7 @@ Il json creato si divide in tre sezioni:
 	* Codice Fiscale della struttura proponente
 	* Importo Aggiudicazione
 	* Scelta Contraente (tipo di procedura di aggiudicazione) 
-	* Codice Fiscale(di seguito C.F.)/p.iva dell'aggiudicatario. Nel caso l'aggiudicatario sia un raggruppamento, l'hash è costruito in base ai C.F./p.iva in ordine alfabetico
+	* Codice Fiscale(di seguito C.F.)/p.iva dell'aggiudicatario. Nel caso l'aggiudicatario sia un raggruppamento, è utilizzato l'hash del raggruppamento, basato sui c.f/p.iva dei partecipanti in ordine alfabetico. 
 + Per ciascun raggruppamento: campo **"groupHash"** in forma di stringa esadecimale [sha1](http://en.wikipedia.org/wiki/SHA-1), costruito in base a: 
 	* C.F./p.iva, in ordine alfabetico, dei membri del raggruppamento. 
 	* cig o cigHash. Per ogni gara, quindi, un raggruppamento formato dalle stesse aziende, ottiene hash diversi. Questo affinché il raggruppamento corrisponde alla definizione giuridica di Associazione Temporanea di Impresa
